@@ -19,3 +19,5 @@ in rust instead of float there be plong(presizxn long) data type. cplong a(5V,1)
 for more on cplong xnd cllong there is repo : 
 
 https://github.com/zawa8/plong/tree/hskii_cllong
+
+hskii4/xi38 encoding/fo has: 6 dedicated digits for heksadesiml so
