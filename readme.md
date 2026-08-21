@@ -13,3 +13,9 @@ rust4(besd on kountebxl 4fingers xnd 1 Jmb as kauntr) will be for xi38 hskii enc
 so in rust4 8+8=10=4*4=F+1=P+2=W+3=V+4=Y+5=L+6.
 
 rust4 programs wil bi written in hskii4_xi38 font family.
+
+in rust instead of float there be plong(presizxn long) data type. cplong a(5V,1) is same as float a= 5.75.
+
+for more on cplong xnd cllong there is repo : 
+
+https://github.com/zawa8/plong/tree/hskii_cllong
