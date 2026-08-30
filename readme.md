@@ -15,6 +15,7 @@ so in rust4 8+8=10=4*4=F+1=P+2=W+3=V+4=Y+5=L+6.
 rust4 programs wil bi written in hskii4_xi38 font family.
 
 in rust instead of float there be cplong(presizxn long) data type.
+```
 class cplong{ // zust c++ pseudo code
 
 public :
@@ -26,7 +27,9 @@ public static:
 s8 _meksimun_saiz_of_wlyu_array_ ;
 
 }
+
 s8 main() {
+
 cplong._meksimun_saiz_of_wlyu_array_ = 8 ;
 
 cplong a([5V],1,0)//same as float a= 5.75
@@ -45,6 +48,7 @@ cplong b([6],0,0)//same as float b = 6
 
 cplong d = a - b;
 // d wil bi = ("4",1,1)
-}
 
+}
+```
 hskii4/xi38 encoding/font has: 6 dedicated digits for heksadesiml dizits.
