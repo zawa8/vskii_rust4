@@ -1,25 +1,34 @@
-## this project is create compiler for cpp4(cpp for hskii4 encoding).
+# cpp4: hskii4 Compiler Project
 
-### for this we will take gcc source code from github , then do just lexical chnages as per hskii.
+## Project Goal
 
-### grammar of cpp4 will be same but instead of float , in cpp4 cplong will be there.
-### cpp4 : 
-```
+Create a compiler for **cpp4** – a C++ variant designed for the **hskii4**
+encoding system.
+
+## Approach: GCC Fork
+
+We will fork the GCC source code from GitHub and apply **lexical changes**
+only, as required by hskii. The grammar remains the same as C++, with one
+key difference: **`float` is replaced by `cplong`** (hskii arbitrary-precision
+number type).
+
+## cpp4 Example
+
+```cpp
 main()
 {
-plong.meksimum_layers = 16 ; // meksimum_layers static member of cplong
-plong a=5v,5v,FF,10.04.40 ;
+    cplong.meksimum_layers = 16;  // static member of cplong
+    cplong a = 5V, 5V, FF, 10.04.40;
 }
 ```
 
-## hskii Encoding System Analysis
+# hskii Encoding System Analysis
+Overview
+hskii is a phonetic encoding system that maps 38 human speech sounds to
+single-case characters. It also integrates 6 dedicated hex digits and
+reserves 8 uppercase letters for programming symbols.
 
-## Overview
-
-hskii is a phonetic encoding system that maps 38 human speech sounds to 
-single-case characters, integrates 6 dedicated hex digits, and reserves 8 
-uppercase letters for programming symbols. Total usable characters: 128 
-(ASCII range).
+Total usable characters: 128 (ASCII range).
 
 ## Phonetic Mapping
 
@@ -54,7 +63,7 @@ uppercase letters for programming symbols. Total usable characters: 128
 | y | य | ya = य |
 | z | ज | za = ज |
 
-### Aspirated/Modified Sounds (12 capitals)
+### Aspirated / Modified Sounds (12 capitals)
 
 | hskii | Hindi | Sound |
 |-------|-------|-------|
@@ -86,18 +95,18 @@ uppercase letters for programming symbols. Total usable characters: 128
 8+8 = 10 = 4×4 = F+1 = P+2 = W+3 = V+4 = Y+5 = L+6
 
 
-### Why these letters?
+### Why These Letters?
 
 | Letter | Phonetic Status | Reason |
 |--------|-----------------|--------|
-| L | same as l | No different sound, free to use |
+| L | same as l | No different sound – free to use |
 | Y | same as y | No different sound |
 | V | same as v | No different sound |
 | W | same as w | No different sound |
 | P | same as p | No different sound |
 | F | same as f | No different sound |
 
-### Why NOT these?
+### Why NOT These Letters?
 
 | Letter | Phonetic Status |
 |--------|-----------------|
@@ -124,10 +133,10 @@ uppercase letters for programming symbols. Total usable characters: 128
 | O | `<=` | less-than-or-equal-to |
 | M | `&&` | logical AND |
 | X | `\|\|` | logical OR |
-| A | `=>` | arrow/lambda |
+| A | `=>` | arrow / lambda |
 | H | `++` | increment |
 
-### Why these letters?
+### Why These Letters?
 
 | Letter | Symbol | Reason |
 |--------|--------|--------|
@@ -142,7 +151,7 @@ uppercase letters for programming symbols. Total usable characters: 128
 
 ## Complete Character Set
 
-### Total: 44 defined characters
+### Total: 44 Defined Characters
 
 | Category | Count | Characters |
 |----------|-------|------------|
@@ -161,14 +170,14 @@ uppercase letters for programming symbols. Total usable characters: 128
 | Feature | ASCII | Unicode | hskii |
 |---------|-------|---------|-------|
 | Char size | 1 byte | 1-4 bytes | 1 byte |
-| Universal sounds | ❌ | ❌ | ✅ |
-| Phonetic typing | ❌ | ❌ | ✅ |
-| Simple rendering | ✅ | ❌ | ✅ |
-| Native hex | ❌ | ❌ | ✅ |
-| Standard keyboard | ✅ | ❌ | ✅ |
-| Cross-language | ❌ | Partial | ✅ |
+| Universal sounds | No | No | Yes |
+| Phonetic typing | No | No | Yes |
+| Simple rendering | Yes | No | Yes |
+| Native hex | No | No | Yes |
+| Standard keyboard | Yes | No | Yes |
+| Cross-language | No | Partial | Yes |
 | Case sensitivity | 2 cases | varies | 1 case |
-| Programming symbols | ✅ | ✅ | ✅ (8 reserved) |
+| Programming symbols | Yes | Yes | Yes (8 reserved) |
 
 ### Storage Efficiency
 
@@ -183,52 +192,100 @@ uppercase letters for programming symbols. Total usable characters: 128
 -2P,5V,67,5V.67.78.89
 
 
-- Comma separates integer digits
-- Period separates fractional digits
+- Comma `,` separates integer digits
+- Period `.` separates fractional digits
 - Each digit = one u8 (0-255, displayed as hex pair)
 - Base-256 storage
 
 ### Example
+
+```cpp
 cplong x("-2P,5V,67,5V.67.78.89");
 // wlyu = [46, 92, 103, 92, 103, 120, 137]
 // start_prisizxn_leyr = 3
 // is_negetiw = true
+```
 
+## cpp4: Float-less and Overflow-less
+
+cpp4 eliminates the need for `float` entirely. All numeric operations use
+**cplong** – hskii's arbitrary-precision number type.
+
+### Problem with C++ float
+
+```cpp
+float f = 0.1f + 0.2f;   // 0.30000000000000004 (precision loss)
+float g = 1.0f / 3.0f;   // 0.33333334 (not exact)
+float h = 1e38f;         // overflow possible
+```
+### cpp4 with cplong
+
+```cpp
+cplong a = 0.1 + 0.2;    // exact: 0.3
+cplong b = 1 / 3;        // exact: 1.3.3.3... (unlimited precision)
+cplong c = 10,0,0,0.0;   // no overflow, unlimited digits
+```
+
+## Key Benefits
+1. **No float needed** – float, double, long double all replaced by cplong
+2. **No overflow** – unlimited digits via dynamic u8 array
+3. **Exact arithmetic** – no IEEE 754 rounding errors
+4. **Simpler language** – only one number type: cplong
+
+## cpp4 vs C++ Comparison
+| Feature | C++ | cpp4 |
+|---------|-----|------|
+| Integer | int, long, short | cplong |
+| Float | float, double | **cplong** (no float) |
+| Precision | Limited | Unlimited |
+| Overflow | Possible | **Impossible** |
+| Rounding | IEEE 754 | Exact |
+| Division | Truncates | Exact |
+
+## Ideal Use Cases
+- Scientific computing
+- Financial calculations
+- Arbitrary precision maths
+- Educational purposes
+- Cryptographic operations
 
 ## Advantages of hskii
-
-1. **Universal phonetic representation** - one sound = one symbol
-2. **Compact storage** - 1 byte per sound
-3. **Simple rendering** - no complex text layout
-4. **Native hex support** - L,Y,V,W,P,F
-5. **QWERTY-compatible** - no special keyboard
-6. **Cross-script** - works for Hindi, Urdu, Bengali, etc.
-7. **Easy to parse** - fixed width, no ambiguity
-8. **Programming-ready** - 8 symbols for operators
+1. **Universal phonetic representation** – one sound = one symbol
+2. **Compact storage** – 1 byte per sound
+3. **Simple rendering** – no complex text layout
+4. **Native hex support** – L,Y,V,W,P,F
+5. **QWERTY-compatible** – no special keyboard
+6. **Cross-script** – works for Hindi, Urdu, Bengali, etc.
+7. **Easy to parse** – fixed width, no ambiguity
+8. **Programming-ready** – 8 symbols for operators
 
 ## Disadvantages
-
 1. **Limited to 44 defined characters**
-2. **Learning curve** - phonetic mapping
-3. **Not standard** - no existing infrastructure
-4. **Glyph ambiguity** - v may look like H
-5. **Single case** - no upper/lower distinction
+2. **Learning curve** – phonetic mapping
+3. **Not standard** – no existing infrastructure
+4. **Glyph ambiguity** – v may look like H
+5. **Single case** – no upper/lower distinction
 
 ## Verdict
-
 hskii is superior for:
-- Phonetic keyboard input
-- Cross-language text storage
-- Arbitrary-precision numbers
-- Compact text representation
+
+Phonetic keyboard input
+
+Cross-language text storage
+
+Arbitrary-precision numbers
+
+Compact text representation
 
 Not suitable for:
-- Standard text documents (compatibility)
-- Mathematical notation
-- Emojis/symbols
+
+Standard text documents (compatibility)
+
+Mathematical notation
+
+Emojis/symbols
 
 ## References
-
-- Font: https://github.com/zawa8/font/tree/main/ttf/hscii
-- Keyboard: https://github.com/zawa8/xNglobord
-- Number system: https://github.com/zawa8/plong
+1. Font: <https://github.com/zawa8/font/tree/main/ttf/hscii>
+2. Keyboard: <https://github.com/zawa8/xNglobord>
+3. Number system: <https://github.com/zawa8/plong>
