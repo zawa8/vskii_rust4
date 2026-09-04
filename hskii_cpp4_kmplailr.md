@@ -36,32 +36,32 @@ Total usable characters: 128 (ASCII range).
 
 | hskii | Hindi | Example |
 |-------|-------|---------|
-| a | अ | a = अ |
-| b | ब | ba = ब |
-| c | च | ca = च |
-| d | ड | da = ड |
+| a | ा (matra) | kam = काम |
+| b | ब | b = ब |
+| c | च | c = च |
+| d | ड | d = ड |
 | e | ए | e = ए |
-| f | फ | fa = फ |
-| g | ग | ga = ग |
-| h | ह | ha = ह |
+| f | फ | f = फ |
+| g | ग | g = ग |
+| h | h | h = h |
 | i | इ | i = इ |
-| j | त | ja = त |
-| k | क | ka = क |
-| l | ल | la = ल |
-| m | म | ma = म |
-| n | न | na = न |
+| j | त | j = त |
+| k | क | k = क |
+| l | ल | l = ल |
+| m | म | m = म |
+| n | न | n = न |
 | o | ओ | o = ओ |
-| p | प | pa = प |
-| q | द | qa = द |
-| r | र | ra = र |
-| s | स | sa = स |
-| t | ट | ta = ट |
+| p | प | p = प |
+| q | द | q = द |
+| r | र | r = र |
+| s | स | s = स |
+| t | ट | t = ट |
 | u | उ | u = उ |
-| v | ह | va = हा |
-| w | व | wa = वा |
-| x | ə | x = schwa |
-| y | य | ya = य |
-| z | ज | za = ज |
+| v | ह | v = ह |
+| w | व | w = व |
+| x | ə | x = schwa = अ |
+| y | य | y = य |
+| z | ज | z = ज |
 
 ### Aspirated / Modified Sounds (12 capitals)
 
